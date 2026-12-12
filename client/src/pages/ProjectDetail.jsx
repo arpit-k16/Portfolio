@@ -1,7 +1,10 @@
+import { lazy, Suspense } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { Loading, ProjectCard, catClass } from '../components/Sections.jsx';
 import { useContent, useTitle } from '../lib/content.jsx';
 import NotFound from './NotFound.jsx';
+
+const ProjectReadme = lazy(() => import('../components/ProjectReadme.jsx'));
 
 export default function ProjectDetail() {
   const { slug } = useParams();
@@ -44,6 +47,7 @@ export default function ProjectDetail() {
             {p.links?.code && <a className={`btn ${p.links?.live ? '' : 'primary'}`} href={p.links.code} target="_blank" rel="noopener">View on GitHub</a>}
             <button className="btn" onClick={() => navigate(`/?q=${encodeURIComponent(sql)}`)}>Query in console</button>
           </div>
+          <Suspense fallback={null}><ProjectReadme slug={p.slug} /></Suspense>
         </div>
         <aside className="detail-side" aria-label="Project facts">
           <dl>

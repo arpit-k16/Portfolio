@@ -60,9 +60,9 @@ export const projects = [
     category: 'ML',
     featured: true,
     summary:
-      "Predicts the remaining useful life of turbofan engines from NASA's C-MAPSS sensor data with XGBoost, with a Streamlit dashboard for maintenance planners.",
+      "Replays recorded turbofan flight telemetry in a 3D React dashboard and benchmarks remaining useful life predictions with XGBoost on NASA C-MAPSS simulated engine data.",
     highlight: 'NASA C-MAPSS',
-    stack: ['Python', 'Pandas', 'XGBoost', 'Streamlit'],
+    stack: ['Python', 'Pandas', 'XGBoost', 'React', 'Three.js'],
     links: { live: 'https://aerotwin-engine-intelligence.onrender.com/#trace' },
   },
   {

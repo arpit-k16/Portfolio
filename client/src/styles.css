@@ -303,6 +303,28 @@ form .btn { justify-self: start; }
 .detail-side dd { margin: 0; }
 .detail-side .stack { margin-top: 6px; }
 .detail-side a { color: var(--c); font-family: var(--mono); font-size: 14px; }
+
+.project-docs { margin-top: 40px; padding-top: 24px; border-top: 1px solid var(--line); }
+.project-readme { overflow-wrap: anywhere; }
+.project-readme + .project-readme { margin-top: 32px; padding-top: 24px; border-top: 1px solid var(--line); }
+.project-readme h3 { font: 800 1.55rem/1.25 var(--display); margin: 12px 0 14px; }
+.project-readme h4, .project-readme h5, .project-readme h6 { font: 700 1.08rem/1.35 var(--display); margin: 26px 0 10px; }
+.project-readme p { font-size: inherit; margin: 0 0 14px; max-width: none; }
+.project-readme :is(ul, ol) { padding-inline-start: 1.4em; }
+.project-readme a { color: var(--c); text-underline-offset: 3px; }
+.project-readme img { display: block; max-width: 100%; height: auto; border-radius: var(--r-sm); }
+.project-readme :is(pre, blockquote, .readme-table) { margin: 16px 0; }
+.project-readme pre, .readme-table { max-width: 100%; overflow-x: auto; border: 1px solid var(--line); border-radius: var(--r-sm); }
+.project-readme pre { padding: 14px; background: var(--bg); }
+.project-readme code { font-family: var(--mono); font-size: 0.88em; }
+.project-readme :not(pre) > code { padding: 2px 4px; border-radius: 4px; background: var(--bg); }
+.project-readme blockquote { border-inline-start: 3px solid var(--line); padding-inline-start: 14px; color: var(--muted); }
+.project-readme hr { border: 0; border-top: 1px solid var(--line); margin: 22px 0; }
+.readme-table table { border-collapse: collapse; width: 100%; font-size: 0.92rem; overflow-wrap: normal; }
+.readme-table :is(th, td) { padding: 8px 12px; border-bottom: 1px solid var(--line); }
+.readme-table th { background: var(--panel); }
+.readme-table tbody tr:last-child td { border-bottom: 0; }
+.readme-source { display: inline-block; margin-top: 10px; font-size: 0.92rem; }
 .related { margin-top: 96px; }
 .related h2 { font: 800 1.6rem var(--display); letter-spacing: -0.02em; margin: 0 0 22px; }
 .pager { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 64px; }

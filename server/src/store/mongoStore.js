@@ -29,7 +29,7 @@ export async function createMongoStore(uri) {
       {
         updateOne: {
           filter: { slug: aeroTwin.slug },
-          update: { $set: { links: aeroTwin.links } },
+          update: { $set: { links: aeroTwin.links, summary: aeroTwin.summary, stack: aeroTwin.stack } },
         },
       },
     ]);
