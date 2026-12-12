@@ -147,7 +147,6 @@ main { min-height: 70vh; }
 .proj:hover, .proj:focus-within { border-color: var(--c); }
 .proj h3 a { text-decoration: none; }
 .stretch::after { content: ''; position: absolute; inset: 0; border-radius: inherit; }
-.proj .more { margin: 16px 0 0; font-size: 14px; font-weight: 500; color: var(--c); }
 .proj-top { display: flex; justify-content: space-between; font-size: 13px; color: var(--muted); }
 .proj-top .cat { color: var(--c); font-weight: 500; }
 .proj-top .yr { font-family: var(--mono); }

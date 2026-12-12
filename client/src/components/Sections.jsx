@@ -54,7 +54,6 @@ export function ProjectCard({ p, wide }) {
       {p.highlight && <p className="hl">{p.highlight}</p>}
       <p className="sum">{p.summary}</p>
       <ul className="stack">{p.stack.map((s) => <li key={s}>{s}</li>)}</ul>
-      <p className="more">See project</p>
     </Tilt>
   );
 }
