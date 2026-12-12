@@ -1,6 +1,7 @@
 import mongoose from 'mongoose';
 import { Project, Experience, Certification, Skill, Message, Event, Post } from '../models.js';
 import { seed } from '../seed.js';
+import { projects as projectContent } from '../data/content.js';
 import { lastNDays } from './time.js';
 
 const TZ = 'Asia/Kolkata';
@@ -9,7 +10,30 @@ export async function createMongoStore(uri) {
   await mongoose.connect(uri, { serverSelectionTimeoutMS: 10000 });
 
   // First boot on an empty database: load content.js automatically.
-  if ((await Project.estimatedDocumentCount()) === 0) await seed();
+  if ((await Project.estimatedDocumentCount()) === 0) {
+    await seed();
+  } else {
+    // Add the new projects and update AeroTwin in databases seeded before this release.
+    const newProjects = projectContent.filter(({ slug }) =>
+      ['paytm-payments-analytics', 'emirates-airline-analytics'].includes(slug)
+    );
+    const aeroTwin = projectContent.find(({ slug }) => slug === 'aerotwin');
+    await Project.bulkWrite([
+      ...newProjects.map((project, index) => ({
+        updateOne: {
+          filter: { slug: project.slug },
+          update: { $setOnInsert: { ...project, order: index - newProjects.length } },
+          upsert: true,
+        },
+      })),
+      {
+        updateOne: {
+          filter: { slug: aeroTwin.slug },
+          update: { $set: { links: aeroTwin.links } },
+        },
+      },
+    ]);
+  }
 
   const clean = { _id: 0, __v: 0, order: 0, createdAt: 0, updatedAt: 0 };
 

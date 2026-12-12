@@ -41,7 +41,7 @@ export default function ProjectDetail() {
           <p>{p.summary}</p>
           <div className="ctas">
             {p.links?.live && <a className="btn primary" href={p.links.live} target="_blank" rel="noopener">Open live app</a>}
-            {p.links?.code && <a className={`btn ${p.links?.live ? '' : 'primary'}`} href={p.links.code} target="_blank" rel="noopener">View code on GitHub</a>}
+            {p.links?.code && <a className={`btn ${p.links?.live ? '' : 'primary'}`} href={p.links.code} target="_blank" rel="noopener">View on GitHub</a>}
             <button className="btn" onClick={() => navigate(`/?q=${encodeURIComponent(sql)}`)}>Query in console</button>
           </div>
         </div>

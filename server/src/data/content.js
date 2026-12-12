@@ -20,6 +20,28 @@ export const profile = {
 
 export const projects = [
   {
+    slug: 'paytm-payments-analytics',
+    title: 'Paytm Payments Analytics',
+    year: 2026,
+    category: 'BI',
+    summary:
+      'Used Python and SQL to analyse payment success, customer retention, commission revenue and city-tier growth across 1.73 million simulated payment attempts. A six-page Power BI dashboard presents the findings and highlights where checkout failures are concentrated.',
+    highlight: '1.73M simulated payment attempts',
+    stack: ['Python', 'Pandas', 'SQL', 'Power BI', 'DAX'],
+    links: { code: 'https://github.com/arpit-k16/paytm-payments-analytics/tree/main' },
+  },
+  {
+    slug: 'emirates-airline-analytics',
+    title: 'Emirates Airline Analytics',
+    year: 2026,
+    category: 'BI',
+    summary:
+      'Built a Power BI dashboard from a decade of public Emirates disclosures to track financial performance, network and fleet operations, and interim results. A decision report and executive briefing evaluate a phased return of selected passenger frequencies.',
+    highlight: '10 fiscal years of public data',
+    stack: ['Power BI', 'DAX'],
+    links: { code: 'https://github.com/arpit-k16/emirates-airline-analytics' },
+  },
+  {
     slug: 'amazon-ecommerce',
     title: 'Amazon e-commerce business performance',
     year: 2026,
@@ -41,7 +63,7 @@ export const projects = [
       "Predicts the remaining useful life of turbofan engines from NASA's C-MAPSS sensor data with XGBoost, with a Streamlit dashboard for maintenance planners.",
     highlight: 'NASA C-MAPSS',
     stack: ['Python', 'Pandas', 'XGBoost', 'Streamlit'],
-    links: { code: 'https://github.com/arpit-k16/aerotwin-engine-rul-prediction' },
+    links: { live: 'https://aerotwin-engine-intelligence.onrender.com/#trace' },
   },
   {
     slug: 'airline-loyalty',
